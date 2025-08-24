@@ -1,0 +1,227 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  Int                     @id @default(autoincrement())
+  email               String                  @unique
+  password            String
+  firstName           String
+  lastName            String
+  phone               String?
+  role                UserRole
+  isActive            Boolean                 @default(true)
+  createdAt           DateTime                @default(now())
+  updatedAt           DateTime                @updatedAt
+  facilityAdmins      FacilityAdmin[]
+  professionalProfile HealthcareProfessional?
+  notifications       Notification[]
+}
+
+model HealthcareProfessional {
+  id               Int                 @id @default(autoincrement())
+  userId           Int                 @unique
+  professionalType ProfessionalType
+  licenseNumber    String?
+  licenseExpiry    DateTime?
+  yearsExperience  Int                 @default(0)
+  hourlyRate       Decimal?            @db.Decimal(10, 2)
+  bio              String?
+  isVerified       Boolean             @default(false)
+  npiNumber        String?
+  npiVerified      Boolean             @default(false)
+  npiVerifiedAt    DateTime?
+  npiData          Json?
+  latitude         Decimal?            @db.Decimal(10, 8)
+  longitude        Decimal?            @db.Decimal(11, 8)
+  radius           Int                 @default(25)
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+  certifications   Certification[]
+  user             User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skills           ProfessionalSkill[]
+  reviews          Review[]            @relation("ProfessionalReviews")
+  givenReviews     Review[]            @relation("ReviewsByProfessional")
+  assignedShifts   Shift[]
+  applications     ShiftApplication[]
+}
+
+model Facility {
+  id           Int             @id @default(autoincrement())
+  name         String
+  facilityType FacilityType
+  address      String
+  city         String
+  state        String
+  zipCode      String
+  latitude     Decimal         @db.Decimal(10, 8)
+  longitude    Decimal         @db.Decimal(11, 8)
+  phone        String
+  description  String?
+  isActive     Boolean         @default(true)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  admins       FacilityAdmin[]
+  shifts       Shift[]
+}
+
+model FacilityAdmin {
+  id          Int      @id @default(autoincrement())
+  userId      Int
+  facilityId  Int
+  isMainAdmin Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  facility    Facility @relation(fields: [facilityId], references: [id], onDelete: Cascade)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, facilityId])
+}
+
+model Shift {
+  id               Int                     @id @default(autoincrement())
+  facilityId       Int
+  title            String
+  description      String?
+  professionalType ProfessionalType
+  startTime        DateTime
+  endTime          DateTime
+  hourlyRate       Decimal                 @db.Decimal(10, 2)
+  totalHours       Decimal                 @db.Decimal(4, 2)
+  requirements     String?
+  isUrgent         Boolean                 @default(false)
+  status           ShiftStatus             @default(OPEN)
+  assignedToId     Int?
+  createdAt        DateTime                @default(now())
+  updatedAt        DateTime                @updatedAt
+  assignedTo       HealthcareProfessional? @relation(fields: [assignedToId], references: [id])
+  facility         Facility                @relation(fields: [facilityId], references: [id])
+  applications     ShiftApplication[]
+  requiredSkills   ShiftSkill[]
+}
+
+model Skill {
+  id            Int                 @id @default(autoincrement())
+  name          String              @unique
+  category      String?
+  description   String?
+  professionals ProfessionalSkill[]
+  shifts        ShiftSkill[]
+}
+
+model ProfessionalSkill {
+  id               Int                    @id @default(autoincrement())
+  professionalId   Int
+  skillId          Int
+  proficiencyLevel String?
+  yearsUsed        Int?
+  professional     HealthcareProfessional @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+  skill            Skill                  @relation(fields: [skillId], references: [id])
+
+  @@unique([professionalId, skillId])
+}
+
+model ShiftSkill {
+  id       Int     @id @default(autoincrement())
+  shiftId  Int
+  skillId  Int
+  required Boolean @default(true)
+  shift    Shift   @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+  skill    Skill   @relation(fields: [skillId], references: [id])
+
+  @@unique([shiftId, skillId])
+}
+
+model Certification {
+  id             Int                    @id @default(autoincrement())
+  professionalId Int
+  name           String
+  issuedBy       String
+  issuedDate     DateTime
+  expiryDate     DateTime?
+  certificateUrl String?
+  isVerified     Boolean                @default(false)
+  professional   HealthcareProfessional @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+}
+
+model ShiftApplication {
+  id             Int                    @id @default(autoincrement())
+  professionalId Int
+  shiftId        Int
+  status         ApplicationStatus      @default(PENDING)
+  message        String?
+  appliedAt      DateTime               @default(now())
+  respondedAt    DateTime?
+  professional   HealthcareProfessional @relation(fields: [professionalId], references: [id])
+  shift          Shift                  @relation(fields: [shiftId], references: [id])
+
+  @@unique([professionalId, shiftId])
+}
+
+model Review {
+  id             Int                    @id @default(autoincrement())
+  reviewerId     Int
+  professionalId Int
+  shiftId        Int?
+  rating         Int
+  comment        String?
+  createdAt      DateTime               @default(now())
+  professional   HealthcareProfessional @relation("ProfessionalReviews", fields: [professionalId], references: [id])
+  reviewer       HealthcareProfessional @relation("ReviewsByProfessional", fields: [reviewerId], references: [id])
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  title     String
+  message   String
+  type      String
+  isRead    Boolean  @default(false)
+  data      Json?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum UserRole {
+  HEALTHCARE_PROFESSIONAL
+  FACILITY_ADMIN
+  SYSTEM_ADMIN
+}
+
+enum ProfessionalType {
+  REGISTERED_NURSE
+  LICENSED_PRACTICAL_NURSE
+  CERTIFIED_NURSING_ASSISTANT
+  PHYSICAL_THERAPIST
+  OCCUPATIONAL_THERAPIST
+  RESPIRATORY_THERAPIST
+  MEDICAL_ASSISTANT
+}
+
+enum FacilityType {
+  HOSPITAL
+  NURSING_HOME
+  ASSISTED_LIVING
+  CLINIC
+  HOME_HEALTH
+  REHAB_CENTER
+}
+
+enum ShiftStatus {
+  OPEN
+  FILLED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum ApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  WITHDRAWN
+}
