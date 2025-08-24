@@ -123,6 +123,7 @@ export class NPIVerificationService {
         const licenseMatch = provider.taxonomies.some(
           (tax) => tax.license && tax.license === licenseNumber,
         );
+
         if (licenseMatch) {
           matchedFields.push('licenseNumber');
         }
@@ -231,6 +232,7 @@ export class NPIVerificationService {
         const licenseMatch = provider.taxonomies.some(
           (tax) => tax.license && tax.license === licenseNumber,
         );
+
         if (licenseMatch) score += 5;
       }
 
@@ -248,6 +250,7 @@ export class NPIVerificationService {
 
   private determineProfessionalType(provider: NPIProvider): string {
     const primaryTaxonomy = provider.taxonomies.find((t) => t.primary);
+
     if (!primaryTaxonomy) return 'OTHER';
 
     const code = primaryTaxonomy.code;

@@ -1,5 +1,6 @@
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import { Request, Response } from 'express';
+
 import { MyLogger } from '../modules/logger/logger.service';
 
 @Injectable()

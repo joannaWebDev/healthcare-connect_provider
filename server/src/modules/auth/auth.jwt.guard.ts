@@ -34,6 +34,7 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
     }
 
     const hasPermission = this.roles.includes(user.role);
+
     if (!hasPermission) {
       throw new ForbiddenException(
         'Insufficient permissions to access this resource',

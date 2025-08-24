@@ -17,9 +17,10 @@ export async function seedFacilities() {
       latitude: 40.7505,
       longitude: -73.9934,
       phone: '+1-555-123-4567',
-      description: 'Leading acute care hospital providing comprehensive medical services including emergency care, surgery, critical care, and specialized treatment programs.',
-      isActive: true
-    }
+      description:
+        'Leading acute care hospital providing comprehensive medical services including emergency care, surgery, critical care, and specialized treatment programs.',
+      isActive: true,
+    },
   });
 
   // Create Sunrise Nursing Home
@@ -36,9 +37,10 @@ export async function seedFacilities() {
       latitude: 40.6892,
       longitude: -73.9442,
       phone: '+1-555-234-5678',
-      description: 'Premier skilled nursing facility providing 24/7 care, rehabilitation services, and specialized programs for elderly residents.',
-      isActive: true
-    }
+      description:
+        'Premier skilled nursing facility providing 24/7 care, rehabilitation services, and specialized programs for elderly residents.',
+      isActive: true,
+    },
   });
 
   // Create Manhattan Medical Clinic
@@ -55,9 +57,10 @@ export async function seedFacilities() {
       latitude: 40.7614,
       longitude: -73.9776,
       phone: '+1-555-345-6789',
-      description: 'Multi-specialty outpatient clinic offering primary care, urgent care, and specialized medical services.',
-      isActive: true
-    }
+      description:
+        'Multi-specialty outpatient clinic offering primary care, urgent care, and specialized medical services.',
+      isActive: true,
+    },
   });
 
   console.log('✅ Facilities seeded successfully');

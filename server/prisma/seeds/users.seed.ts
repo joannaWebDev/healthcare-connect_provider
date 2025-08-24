@@ -6,7 +6,7 @@ const prisma = new PrismaClient();
 export async function seedUsers() {
   const hashedPassword = await bcrypt.hash('password123', 10);
 
-  // Create Sarah Johnson - Healthcare Professional  
+  // Create Sarah Johnson - Healthcare Professional
   const sarah = await prisma.user.upsert({
     where: { id: 1 },
     update: {},
@@ -25,11 +25,11 @@ export async function seedUsers() {
           licenseNumber: 'RN-12345678',
           licenseExpiry: new Date('2026-12-31'),
           yearsExperience: 8,
-          hourlyRate: 45.50,
+          hourlyRate: 45.5,
           bio: 'Experienced registered nurse with 8+ years in critical care, emergency medicine, and surgical units. Specialized in patient advocacy, medication administration, and team leadership. Passionate about providing compassionate, evidence-based care to improve patient outcomes.',
           isVerified: true,
           latitude: 40.7128, // New York City
-          longitude: -74.0060,
+          longitude: -74.006,
           radius: 50,
           skills: {
             create: [
@@ -40,12 +40,13 @@ export async function seedUsers() {
                     create: {
                       name: 'IV Insertion',
                       category: 'Clinical Skills',
-                      description: 'Peripheral and central line IV insertion and management'
-                    }
-                  }
+                      description:
+                        'Peripheral and central line IV insertion and management',
+                    },
+                  },
                 },
                 proficiencyLevel: 'Expert',
-                yearsUsed: 8
+                yearsUsed: 8,
               },
               {
                 skill: {
@@ -54,12 +55,13 @@ export async function seedUsers() {
                     create: {
                       name: 'Medication Administration',
                       category: 'Clinical Skills',
-                      description: 'Safe medication preparation and administration'
-                    }
-                  }
+                      description:
+                        'Safe medication preparation and administration',
+                    },
+                  },
                 },
                 proficiencyLevel: 'Expert',
-                yearsUsed: 8
+                yearsUsed: 8,
               },
               {
                 skill: {
@@ -68,12 +70,12 @@ export async function seedUsers() {
                     create: {
                       name: 'Critical Care',
                       category: 'Specialty',
-                      description: 'Intensive care unit patient management'
-                    }
-                  }
+                      description: 'Intensive care unit patient management',
+                    },
+                  },
                 },
                 proficiencyLevel: 'Advanced',
-                yearsUsed: 5
+                yearsUsed: 5,
               },
               {
                 skill: {
@@ -82,12 +84,13 @@ export async function seedUsers() {
                     create: {
                       name: 'Emergency Medicine',
                       category: 'Specialty',
-                      description: 'Emergency department patient care and triage'
-                    }
-                  }
+                      description:
+                        'Emergency department patient care and triage',
+                    },
+                  },
                 },
                 proficiencyLevel: 'Advanced',
-                yearsUsed: 6
+                yearsUsed: 6,
               },
               {
                 skill: {
@@ -96,12 +99,12 @@ export async function seedUsers() {
                     create: {
                       name: 'Wound Care',
                       category: 'Clinical Skills',
-                      description: 'Advanced wound assessment and treatment'
-                    }
-                  }
+                      description: 'Advanced wound assessment and treatment',
+                    },
+                  },
                 },
                 proficiencyLevel: 'Advanced',
-                yearsUsed: 4
+                yearsUsed: 4,
               },
               {
                 skill: {
@@ -110,12 +113,13 @@ export async function seedUsers() {
                     create: {
                       name: 'Patient Education',
                       category: 'Soft Skills',
-                      description: 'Teaching patients about health conditions and treatments'
-                    }
-                  }
+                      description:
+                        'Teaching patients about health conditions and treatments',
+                    },
+                  },
                 },
                 proficiencyLevel: 'Expert',
-                yearsUsed: 8
+                yearsUsed: 8,
               },
               {
                 skill: {
@@ -124,14 +128,14 @@ export async function seedUsers() {
                     create: {
                       name: 'BLS/CPR',
                       category: 'Certification',
-                      description: 'Basic Life Support and CPR certification'
-                    }
-                  }
+                      description: 'Basic Life Support and CPR certification',
+                    },
+                  },
                 },
                 proficiencyLevel: 'Expert',
-                yearsUsed: 8
-              }
-            ]
+                yearsUsed: 8,
+              },
+            ],
           },
           certifications: {
             create: [
@@ -140,46 +144,46 @@ export async function seedUsers() {
                 issuedBy: 'American Heart Association',
                 issuedDate: new Date('2023-06-15'),
                 expiryDate: new Date('2025-06-15'),
-                isVerified: true
+                isVerified: true,
               },
               {
                 name: 'Advanced Cardiac Life Support (ACLS)',
                 issuedBy: 'American Heart Association',
                 issuedDate: new Date('2023-03-20'),
                 expiryDate: new Date('2025-03-20'),
-                isVerified: true
+                isVerified: true,
               },
               {
                 name: 'Critical Care Registered Nurse (CCRN)',
                 issuedBy: 'American Association of Critical-Care Nurses',
                 issuedDate: new Date('2022-09-10'),
                 expiryDate: new Date('2025-09-10'),
-                isVerified: true
+                isVerified: true,
               },
               {
                 name: 'Trauma Nursing Core Course (TNCC)',
                 issuedBy: 'Emergency Nurses Association',
                 issuedDate: new Date('2023-01-12'),
                 expiryDate: new Date('2027-01-12'),
-                isVerified: true
-              }
-            ]
-          }
-        }
-      }
+                isVerified: true,
+              },
+            ],
+          },
+        },
+      },
     },
     include: {
       professionalProfile: {
         include: {
           skills: {
             include: {
-              skill: true
-            }
+              skill: true,
+            },
           },
-          certifications: true
-        }
-      }
-    }
+          certifications: true,
+        },
+      },
+    },
   });
 
   // Create additional healthcare professionals
@@ -201,15 +205,15 @@ export async function seedUsers() {
           licenseNumber: 'PT-87654321',
           licenseExpiry: new Date('2027-08-15'),
           yearsExperience: 6,
-          hourlyRate: 42.00,
+          hourlyRate: 42.0,
           bio: 'Licensed physical therapist specializing in orthopedic and sports rehabilitation. Experience with post-surgical recovery, chronic pain management, and movement disorders.',
           isVerified: true,
           latitude: 40.7589, // Manhattan
           longitude: -73.9851,
-          radius: 30
-        }
-      }
-    }
+          radius: 30,
+        },
+      },
+    },
   });
 
   // Create facility admin
@@ -224,8 +228,8 @@ export async function seedUsers() {
       lastName: 'Martinez',
       phone: '+1-555-0125',
       role: 'FACILITY_ADMIN',
-      isActive: true
-    }
+      isActive: true,
+    },
   });
 
   console.log('✅ Users seeded successfully');

@@ -1,4 +1,5 @@
 import { PrismaClient } from '@prisma/client';
+
 import { seedUsers } from './users.seed';
 import { seedFacilities } from './facilities.seed';
 import { seedShifts } from './shifts.seed';
@@ -10,8 +11,12 @@ async function main() {
 
   try {
     // Seed in order due to dependencies
-    const { sarah, mike, admin } = await seedUsers();
-    const { stMaryHospital, sunriseNursing, manhattanClinic } = await seedFacilities();
+    const { sarah, mike: _mike, admin } = await seedUsers();
+    const {
+      stMaryHospital,
+      sunriseNursing: _sunriseNursing,
+      manhattanClinic: _manhattanClinic,
+    } = await seedFacilities();
     const shifts = await seedShifts();
 
     // Create facility admin relationships
@@ -44,7 +49,8 @@ async function main() {
           professionalId: sarah.professionalProfile.id,
           shiftId: shifts.urgentNurseShift.id,
           status: 'PENDING',
-          message: 'I am very interested in this urgent ED position. I have 8+ years of experience in emergency medicine and critical care, with current ACLS and TNCC certifications. I am available to start immediately and can provide excellent patient care during this high-acuity shift.',
+          message:
+            'I am very interested in this urgent ED position. I have 8+ years of experience in emergency medicine and critical care, with current ACLS and TNCC certifications. I am available to start immediately and can provide excellent patient care during this high-acuity shift.',
           appliedAt: new Date(),
         },
       });
@@ -56,7 +62,8 @@ async function main() {
         {
           userId: sarah.id,
           title: 'New Shift Available',
-          message: 'Urgent RN position available at St. Mary\'s Emergency Department - $52/hr',
+          message:
+            "Urgent RN position available at St. Mary's Emergency Department - $52/hr",
           type: 'SHIFT_AVAILABLE',
           isRead: false,
           data: { shiftId: shifts.urgentNurseShift.id },
@@ -64,7 +71,8 @@ async function main() {
         {
           userId: sarah.id,
           title: 'Application Submitted',
-          message: 'Your application for Emergency Department - Night Shift RN has been submitted successfully',
+          message:
+            'Your application for Emergency Department - Night Shift RN has been submitted successfully',
           type: 'APPLICATION_SUBMITTED',
           isRead: true,
           data: { shiftId: shifts.urgentNurseShift.id },
@@ -72,7 +80,8 @@ async function main() {
         {
           userId: sarah.id,
           title: 'Profile Verification Complete',
-          message: 'Your healthcare professional profile has been verified and approved',
+          message:
+            'Your healthcare professional profile has been verified and approved',
           type: 'PROFILE_VERIFIED',
           isRead: true,
           data: {},
@@ -92,7 +101,7 @@ async function main() {
     console.log('- admin@stmary-hospital.com (Facility Admin)');
     console.log('');
     console.log('🏥 Facilities created:');
-    console.log('- St. Mary\'s Medical Center (Hospital)');
+    console.log("- St. Mary's Medical Center (Hospital)");
     console.log('- Sunrise Nursing & Rehabilitation Center');
     console.log('- Manhattan Medical Clinic');
     console.log('');
@@ -101,7 +110,6 @@ async function main() {
     console.log(`- ${shifts.icuShift.title} ($48/hr)`);
     console.log(`- ${shifts.ptShift.title} ($45/hr)`);
     console.log('');
-
   } catch (error) {
     console.error('❌ Error seeding database:', error);
     throw error;
