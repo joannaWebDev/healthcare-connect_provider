@@ -95,9 +95,12 @@ out
 .nuxt
 dist
 
-# Gatsby files
+# Gatsby files (not applicable to this React app)
 .cache/
-public
+
+# Keep public directory for React (only ignore build artifacts)
+public/static/
+public/build/
 
 # Vuepress build output
 .vuepress/dist

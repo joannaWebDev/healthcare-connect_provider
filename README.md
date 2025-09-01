@@ -1,94 +1,67 @@
-# HealthcareConnect - Clipboard Health Inspired Platform
+# HealthcareConnect - Healthcare Workforce Management Platform
 
-## 🏥 Description
-
-A full-stack healthcare workforce management platform inspired by Clipboard Health, built with **NestJS + React + TypeScript**. Healthcare professionals can find shifts, apply to positions, and manage their profiles while facilities can post shifts and manage their workforce.
-
-## Demo
-<img src="./docs/demo.gif" alt="HealthcareConnect Demo" width="600">
-
-## 🚀 Current Status: **FULLY FUNCTIONAL** ✨
-
-### ✅ **Completed Features:**
-
-#### Backend API (NestJS + Prisma) - 100% Working
-- **Healthcare Professional Management** - Complete profiles, skills, certifications
-- **Facility Management** - Hospital/clinic profiles and management  
-- **Shift Marketplace** - Post, browse, and apply to healthcare shifts
-- **Authentication System** - JWT with httpOnly cookies, bcrypt password hashing
-- **Advanced Search & Filtering** - By specialty, rate, urgency, location, date ranges
-- **Application Management** - Complete shift application workflow
-- **Database Seeding** - Pre-populated with realistic healthcare data
-
-#### Frontend Client (React + TypeScript) - 100% Working
-- **Modern UI Design** - Clipboard Health inspired interface
-- **Authentication Flow** - Seamless login with protected routes
-- **Dashboard** - Healthcare metrics, available shifts, profile status
-- **Shift Browsing** - Beautiful shift cards with real-time filtering and search
-- **Professional Profiles** - Complete profile management with skills & certifications
-- **Responsive Design** - Works perfectly on desktop and mobile
-
-#### Production-Ready Features - All Functional
-- ✅ Error Handling & Comprehensive Logging
-- ✅ Database Migrations & Realistic Data Seeding
-- ✅ Route Guards & Role-based Authorization
-- ✅ CORS Configuration & Security Headers
-- ✅ Input Validation & Type Safety
-- ✅ API Documentation (Swagger)
-- ✅ Full TypeScript Implementation
-
-## 🏗️ Architecture
-
-```
-healthcare-nest-prisma-rest-api-project/
-├── server/                     # NestJS Backend API
-│   ├── src/
-│   ├── prisma/
-│   └── package.json
-└── client/                     # React Frontend
-    ├── src/
-    ├── public/
-    └── package.json
-```
+A full-stack healthcare workforce management platform built with **NestJS + React + TypeScript**. Healthcare professionals can find shifts, apply to positions, and manage their profiles while facilities can post shifts and manage their workforce.
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 - Node.js (v18+)
-- PostgreSQL database
-- npm or yarn
+- PostgreSQL database (or Neon/Supabase)
 
-### 1. Clone and Install
+### 1. Clone and Install Dependencies
 
 ```bash
-# Install backend dependencies
+# Backend
 cd server
 npm install
 
-# Install frontend dependencies
+# Frontend  
 cd ../client
 npm install
 ```
 
-### 2. Setup Environment
+### 2. Environment Setup
 
 Create `server/.env`:
-```bash
+```env
+# Database
 DATABASE_URL="your_postgresql_connection_string"
-JWT_SIGNATURE="your_jwt_secret"
-FRONTEND_URL="http://localhost:3001"
+
+# JWT Configuration
+JWT_SIGNATURE="your_secure_random_string"
+JWT_EXPIRES_IN=86400
+
+# Server Configuration
 PORT=3300
+FRONTEND_URL="http://localhost:3000"
+NODE_ENV="development"
+
+# Security
+BCRYPT_ROUNDS=10
 ```
 
-### 3. Setup Database
+### 3. Database Setup
 
 ```bash
 cd server
-npx prisma db push    # Create database tables
-npm run seed          # Populate with healthcare data (users, facilities, shifts)
+npx prisma db push
 ```
 
-### 4. Start the Application
+### 4. Create Test User
+
+```bash
+curl -X POST http://localhost:3300/api/v1/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "sarah.johnson@hospital.com",
+    "password": "password123",
+    "firstName": "Sarah",
+    "lastName": "Johnson",
+    "role": "HEALTHCARE_PROFESSIONAL"
+  }'
+```
+
+### 5. Start Applications
 
 **Terminal 1 - Backend:**
 ```bash
@@ -99,56 +72,77 @@ npm run start:dev     # Runs on http://localhost:3300
 **Terminal 2 - Frontend:**
 ```bash
 cd client
-npm start             # Runs on http://localhost:3001
+npm start             # Runs on http://localhost:3000
 ```
 
-## 🔐 Demo Login Credentials
+## 🔐 Demo Login
 
-Access the platform at **http://localhost:3001**
+Access the application at **http://localhost:3000**
 
 **Healthcare Professional Account:**
-```
-Email: sarah.johnson@hospital.com
-Password: password123
-Role: Healthcare Professional (Registered Nurse)
-```
-
-This demo account includes:
-- ✅ Complete professional profile with 8 years experience
-- ✅ 7 verified skills (Emergency Medicine, BLS/CPR, ICU Care, etc.)
-- ✅ 4 professional certifications
-- ✅ Access to 4+ available healthcare shifts
-- ✅ Verified professional status
+- **Email**: `sarah.johnson@hospital.com`
+- **Password**: `password123`
 
 ## 📍 Application URLs
 
-- **Frontend App:** http://localhost:3001
-- **Backend API:** http://localhost:3300
-- **API Documentation:** http://localhost:3300/api
-- **Database Studio:** `npx prisma studio` (from server/)
+- **Frontend App**: http://localhost:3000
+- **Backend API**: http://localhost:3300
+- **API Documentation**: http://localhost:3300/api/v1 (when Swagger is enabled)
+- **Database Studio**: `npx prisma studio` (from server/)
 
-## 🎯 Key Features Showcase
+## 🏗️ Project Structure
 
-### Dashboard (✨ Live Data)
-- Healthcare professional metrics and statistics
-- 4+ available shifts near you with urgency indicators
-- Profile verification status (Sarah is verified!)
-- Quick access to recent applications and earnings
+```
+healthcare-connect/
+├── server/                           # NestJS Backend API
+│   ├── src/
+│   │   ├── modules/                 # Feature modules
+│   │   ├── configs/                 # Configuration files
+│   │   └── shared/                  # Shared utilities
+│   ├── prisma/
+│   │   ├── schema.prisma            # Database schema
+│   │   └── seeds/                   # Database seed files
+│   └── package.json
+├── client/                           # React Frontend
+│   ├── src/
+│   │   ├── components/              # React components
+│   │   ├── services/                # API services
+│   │   └── pages/                   # Page components
+│   ├── public/
+│   └── package.json
+└── npi-verification-server/          # Optional NPI Verification Service
+    ├── src/
+    │   ├── controllers/             # Verification controllers
+    │   ├── services/                # NPI Registry integration
+    │   └── types/                   # Type definitions
+    └── package.json
+```
 
-### Shift Marketplace (✨ Real Shifts Available)
-- Beautiful shift cards with real facility information
-- Live filtering by location, specialty, hourly rate
-- Urgent shift highlighting (Emergency Dept shifts marked urgent)
-- One-click quick apply functionality
-- Sample shifts include: RN positions ($45-52/hr), LPN roles ($28.50/hr), PT positions
+## 🚀 Deployment Modes
 
-### Professional Profiles (✨ Complete Data)
-- Complete healthcare professional profiles with real experience
-- Skills and certifications management (BLS, ACLS, CCRN, etc.)
-- Verified status and professional ratings
-- Work history and hourly rate settings ($45.50/hr for Sarah)
+### Basic Mode (Current Setup)
+**What you need for basic functionality:**
+- Main Server (port 3300) ✅
+- Frontend (port 3000) ✅
+- Database ✅
 
-## 🔧 Development
+**Features available:**
+- User authentication
+- Manual profile creation
+- Shift browsing and applications
+- Basic platform functionality
+
+### Full Verification Mode (Enhanced)
+**Additional component:**
+- NPI Verification Server (port 3002)
+
+**Additional features:**
+- Real-time NPI verification
+- Automatic license validation
+- Professional credential verification
+- Auto-populated provider information
+
+## 🔧 Development Commands
 
 ### Backend (NestJS)
 ```bash
@@ -157,15 +151,14 @@ cd server
 # Development with hot reload
 npm run start:dev
 
-# Run tests
-npm run test
-npm run test:e2e
-
 # Database operations
 npx prisma studio          # Database GUI
-npx prisma migrate dev      # Create migrations
-npx prisma db push          # Push schema changes
-npx prisma generate         # Generate Prisma client
+npx prisma db push         # Push schema changes  
+npx prisma generate        # Generate Prisma client
+
+# Testing
+npm run test
+npm run test:e2e
 ```
 
 ### Frontend (React)
@@ -178,79 +171,78 @@ npm start
 # Build for production
 npm run build
 
-# Run tests
+# Testing
 npm test
 ```
 
-## 🏥 Healthcare Data Models (Pre-Seeded with Realistic Data)
+### NPI Verification Server (Optional)
+```bash
+cd npi-verification-server
 
-- **Users** - Authentication and basic user info (Sarah Johnson + sample users)
-- **Healthcare Professionals** - Detailed professional profiles (RN, LPN, PT roles)
-- **Facilities** - Hospitals, clinics, care facilities (St. Mary's, Sunrise Nursing, etc.)
-- **Shifts** - Available work shifts with requirements (4+ shifts ready to browse)
-- **Applications** - Shift application workflow
-- **Skills & Certifications** - Professional qualifications (BLS, ACLS, Emergency Medicine, etc.)
-- **Notifications** - Real-time updates and alerts (Kafka-based, optional)
+# Install dependencies
+npm install
 
-## 🔐 Authentication & Security
+# Development server
+npm run dev               # Runs on http://localhost:3002
 
-- **httpOnly Cookies** - Secure JWT token storage
-- **bcrypt Password Hashing** - Industry-standard password security
-- **CORS Protection** - Configured for client-server communication
-- **Route Guards** - Protected API endpoints
-- **Input Validation** - Comprehensive data validation
-
-Frontend authentication setup (using axios):
-```javascript
-// API client configured with credentials
-withCredentials: true
+# Build for production
+npm run build
+npm start
 ```
 
-## 📚 API Documentation
+**To enable NPI verification:**
+1. Start the NPI server (port 3002)
+2. Healthcare professionals can use real NPI numbers during registration
+3. The system will automatically verify credentials against the national registry
 
-Visit http://localhost:3300/api for interactive Swagger documentation with all available endpoints:
+## 🗄️ Key Features
 
-- `/auth/*` - Authentication endpoints
-- `/users/*` - User management
-- `/healthcare-professionals/*` - Professional profiles
-- `/facilities/*` - Healthcare facility management
-- `/shifts/*` - Shift marketplace
-- `/notifications/*` - Notification system
+### Authentication & Security
+- JWT tokens with httpOnly cookies
+- bcrypt password hashing
+- Role-based access control
+- CORS protection
 
-## 🚀 Deployment Ready
+### Healthcare Professionals
+- Complete professional profiles
+- Skills and certifications management
+- Shift browsing and applications
+- Profile verification system
 
-The application is structured for easy deployment:
+### Shift Marketplace
+- Real-time shift posting and browsing
+- Advanced filtering by specialty, rate, location
+- Urgent shift highlighting
+- Application management
 
-- **Docker support** ready to be added
-- **Environment-based configuration**
-- **Separate frontend and backend** for flexible hosting
-- **Database migrations** for smooth deployments
-- **Production-optimized builds**
+### Facilities
+- Hospital and clinic management
+- Shift posting and workforce management
+- Professional verification
 
-## 🎨 UI/UX Features
+## 🔧 Troubleshooting
 
-- **Clipboard Health inspired design**
-- **Responsive layout** for all devices
-- **Modern React with TypeScript**
-- **Styled Components** for maintainable CSS
-- **Loading states and error handling**
-- **Professional healthcare theming**
+### Common Issues
 
-## 📝 Future Enhancements
+1. **Login fails**: Ensure backend is running on port 3300 and CORS is configured for your frontend port
+2. **Database connection**: Verify DATABASE_URL in `.env` is correct
+3. **Missing public directory**: Ensure `client/public/index.html` exists
+4. **Port conflicts**: Check that ports 3000 (frontend) and 3300 (backend) are available
 
-- [ ] Payment processing integration (Stripe/Square)
-- [ ] Advanced shift scheduling & calendar view
-- [ ] Mobile app (React Native)
-- [ ] Email & SMS notifications via SendGrid/Twilio
-- [ ] Advanced analytics dashboard with charts
-- [ ] Multi-language support (i18n)
-- [ ] Comprehensive unit and integration tests
-- [ ] Docker containerization for easy deployment
-- [ ] CI/CD pipeline setup (GitHub Actions)
+### Useful Commands
+
+```bash
+# Check what's running on ports
+lsof -i :3000
+lsof -i :3300
+
+# Generate new JWT secret
+node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+```
 
 ## 📄 License
 
-MIT Licensed—Feel free to use for your healthcare workforce projects!
+MIT Licensed — Feel free to use for your healthcare workforce projects!
 
 ---
 
